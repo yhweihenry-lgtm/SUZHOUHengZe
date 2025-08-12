@@ -5,46 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>苏州恒泽化工有限公司</title>
 <style>
-  :root{
-    --bg:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e5e7eb;
-    --pri:#10b981; --pri2:#06b6d4; --card:#f8fafc;
-  }
+  :root{--bg:#ffffff;--text:#0f172a;--muted:#64748b;--line:#e5e7eb;--pri:#10b981}
   *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
-  a{color:inherit;text-decoration:none}
-  .container{max-width:1160px;margin:0 auto;padding:0 16px}
+  a{color:inherit;text-decoration:none} .container{max-width:1160px;margin:0 auto;padding:0 16px}
   .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:14px;border:1px solid var(--line);font-weight:600;cursor:pointer;background:#fff}
-  .btn.primary{background:var(--pri);color:#fff;border-color:var(--pri)}
-  .btn.ghost{background:transparent}
-  .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#eefbf6;border:1px solid #c4f2df;color:#065f46;font-size:12px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(2,8,20,.04)}
-  .section{padding:64px 0}
-  .muted{color:var(--muted)}
-  .grid{display:grid;gap:16px}
-  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .btn.primary{background:var(--pri);color:#fff;border-color:var(--pri)} .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#eefbf6;border:1px solid #c4f2df;color:#065f46;font-size:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(2,8,20,.04)} .section{padding:64px 0} .muted{color:var(--muted)}
+  .grid{display:grid;gap:16px} .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))} .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))} .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:960px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
   header.sticky{position:sticky;top:0;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(8px);z-index:50;border-bottom:1px solid var(--line)}
-  nav a{padding:8px 10px;border-radius:10px}
-  nav a:hover{color:#047857}
-  .hero{display:grid;gap:24px;grid-template-columns:1.2fr .8fr;align-items:center}
-  @media (max-width:960px){.hero{grid-template-columns:1fr}}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  @media (max-width:960px){.stats{grid-template-columns:repeat(2,1fr)}}
+  nav a{padding:8px 10px;border-radius:10px} nav a:hover{color:#047857}
+  .hero{display:grid;gap:24px;grid-template-columns:1.2fr .8fr;align-items:center} @media (max-width:960px){.hero{grid-template-columns:1fr}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px} @media (max-width:960px){.stats{grid-template-columns:repeat(2,1fr)}}
   .tabs{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid var(--line);padding:6px;border-radius:14px}
-  .tab{padding:8px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer}
-  .tab.active{border-color:var(--line);background:#f8fafc}
-  .prod-grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
-  @media (max-width:960px){.prod-grid{grid-template-columns:1fr}}
-  .prod h4{margin:0 0 6px 0;font-size:16px}
-  .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:3px 0}
-  input, textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
-  textarea{resize:vertical}
-  footer{border-top:1px solid var(--line);}
-  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
-  @media (max-width:960px){.footer-grid{grid-template-columns:1fr}}
-  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-right:6px;margin-bottom:6px}
-  .kpi{padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff}
+  .tab{padding:8px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer} .tab.active{border-color:var(--line);background:#f8fafc}
+  .prod-grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)} @media (max-width:960px){.prod-grid{grid-template-columns:1fr}}
+  .prod h4{margin:0 0 6px 0;font-size:16px} .row{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:3px 0}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff} textarea{resize:vertical}
+  footer{border-top:1px solid var(--line);} .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px} @media (max-width:960px){.footer-grid{grid-template-columns:1fr}}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-right:6px;margin-bottom:6px} .kpi{padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff}
 </style>
 </head>
 <body>
@@ -74,9 +53,7 @@
         <h1 style="font-size:40px;line-height:1.15;margin:0 0 12px 0">让化学更可持续、更可信赖</h1>
         <p class="muted" style="margin:8px 0 16px 0">苏州恒泽化工有限公司专注有机中间体、医药中间体、农化产品、高分子与添加剂、溶剂与无机化学品的进出口与分销。以合规、品质与交付见长，为全球客户提供一站式采购与技术支持。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px 0">
-          <span class="badge">REACH 就绪</span>
-          <span class="badge">ISO 9001 体系</span>
-          <span class="badge">合规物流</span>
+          <span class="badge">REACH 就绪</span> <span class="badge">ISO 9001 体系</span> <span class="badge">合规物流</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn primary" href="#products">浏览产品</a>
@@ -105,80 +82,47 @@
   <section id="products" class="section" style="background:#f6f7fb">
     <div class="container">
       <div style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div>
-          <h2 style="margin:0 0 8px 0">产品目录</h2>
-          <p class="muted" style="margin:0">覆盖有机/医药中间体、农化产品、高分子与添加剂、溶剂、无机等主线品类。</p>
-        </div>
+        <div><h2 style="margin:0 0 8px 0">产品目录</h2><p class="muted" style="margin:0">分类对齐恒泰官网：化工原料系列、多聚系列、药用系列、中间体系列、无机系列、食品系列。</p></div>
         <div style="display:flex;gap:8px;align-items:center">
-          <input id="searchInput" placeholder="搜索产品名称或 CAS">
-          <button class="btn">筛选</button>
+          <input id="searchInput" placeholder="搜索产品名称或 CAS"><button class="btn">筛选</button>
         </div>
       </div>
-
       <div class="tabs" style="margin-top:14px" id="catTabs"></div>
       <div class="prod-grid" style="margin-top:16px" id="prodGrid"></div>
       <div id="emptyState" class="card" style="display:none;padding:18px;text-align:center;margin-top:16px">暂无结果，请更换关键词或切换分类。</div>
     </div>
   </section>
 
-  <section id="solutions" class="section">
-    <div class="container">
-      <div style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div>
-          <h2 style="margin:0 0 8px 0">行业方案</h2>
-          <p class="muted" style="margin:0">不仅是卖产品，我们更提供从选型到合规的全流程支持。</p>
-        </div>
-        <a class="btn" href="#rfq">获取解决方案</a>
-      </div>
-      <div class="grid grid-3" style="margin-top:16px">
-        <div class="card" style="padding:16px">
-          <div style="font-weight:600">精细化工与涂料</div>
-          <div class="muted" style="font-size:14px;margin-top:6px">提供从溶剂、树脂到添加剂的完整供应，支持颜色一致性与VOC合规。</div>
-        </div>
-        <div class="card" style="padding:16px">
-          <div style="font-weight:600">医药与生物</div>
-          <div class="muted" style="font-size:14px;margin-top:6px">API 中间体与关键原料，支持小试到商用的放大与稳定交付。</div>
-        </div>
-        <div class="card" style="padding:16px">
-          <div style="font-weight:600">新材料与可持续</div>
-          <div class="muted" style="font-size:14px;margin-top:6px">聚合物添加剂、绿色溶剂与回收方案，兼顾性能与环境友好。</div>
-        </div>
-      </div>
+  <section id="solutions" class="section"><div class="container">
+    <div style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div><h2 style="margin:0 0 8px 0">行业方案</h2><p class="muted" style="margin:0">从选型、质量、合规到交付的全流程支持。</p></div>
+      <a class="btn" href="#rfq">获取解决方案</a>
     </div>
-  </section>
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card" style="padding:16px"><div style="font-weight:600">精细化工与涂料</div><div class="muted" style="font-size:14px;margin-top:6px">溶剂/树脂/添加剂/VOC 合规。</div></div>
+      <div class="card" style="padding:16px"><div style="font-weight:600">医药与生物</div><div class="muted" style="font-size:14px;margin-top:6px">API 中间体与关键原料。</div></div>
+      <div class="card" style="padding:16px"><div style="font-weight:600">新材料与可持续</div><div class="muted" style="font-size:14px;margin-top:6px">聚合物添加剂与绿色溶剂。</div></div>
+    </div>
+  </div></section>
 
-  <section id="certs" class="section" style="background:#fff">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between">
-        <h2 style="margin:0">合规与资质</h2>
-        <span class="badge">质量/安全/环保</span>
-      </div>
-      <div class="grid grid-3" style="margin-top:16px">
-        <div class="card" style="padding:18px;text-align:center">
-          <div style="font-weight:600">ISO 9001</div>
-          <div class="muted" style="font-size:14px">质量管理体系</div>
-        </div>
-        <div class="card" style="padding:18px;text-align:center">
-          <div style="font-weight:600">REACH</div>
-          <div class="muted" style="font-size:14px">欧盟注册与合规</div>
-        </div>
-        <div class="card" style="padding:18px;text-align:center">
-          <div style="font-weight:600">GMP 卫生标准</div>
-          <div class="muted" style="font-size:14px">部分产品适用</div>
-        </div>
-      </div>
+  <section id="certs" class="section" style="background:#fff"><div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2 style="margin:0">合规与资质</h2><span class="badge">质量/安全/环保</span></div>
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card" style="padding:18px;text-align:center"><div style="font-weight:600">ISO 9001</div><div class="muted" style="font-size:14px">质量管理体系</div></div>
+      <div class="card" style="padding:18px;text-align:center"><div style="font-weight:600">REACH</div><div class="muted" style="font-size:14px">欧盟注册与合规</div></div>
+      <div class="card" style="padding:18px;text-align:center"><div style="font-weight:600">GMP 卫生标准</div><div class="muted" style="font-size:14px">部分产品适用</div></div>
     </div>
-  </section>
+  </div></section>
 
   <section id="about" class="section">
     <div class="container" style="display:grid;gap:20px;grid-template-columns:1.1fr .9fr">
       <div>
         <h2 style="margin:0 0 8px 0">关于恒泽</h2>
-        <p class="muted">我们相信，稳定的质量、透明的沟通与及时的交付，是化工行业长期合作的基础。恒泽团队由化学、国际贸易与供应链背景的成员组成，能够快速响应您的技术与商业需求。</p>
+        <p class="muted">我们相信，稳定的质量、透明的沟通与及时的交付，是化工行业长期合作的基础。恒泽团队由化学、国际贸易与供应链背景的成员组成。</p>
         <div style="margin-top:12px">
-          <div class="row" style="justify-content:flex-start;gap:14px"><strong>2013</strong><span class="muted">核心团队进入化工贸易领域，深耕有机与中间体供应链。</span></div>
+          <div class="row" style="justify-content:flex-start;gap:14px"><strong>2013</strong><span class="muted">核心团队进入化工贸易领域，深耕供应链。</span></div>
           <div class="row" style="justify-content:flex-start;gap:14px"><strong>2018</strong><span class="muted">拓展国际分销渠道，建立华东与华南双仓。</span></div>
-          <div class="row" style="justify-content:flex-start;gap:14px"><strong>2022</strong><span class="muted">完善 REACH/ISO 等合规体系，服务覆盖 40+ 国家/地区。</span></div>
+          <div class="row" style="justify-content:flex-start;gap:14px"><strong>2022</strong><span class="muted">完善 REACH/ISO 等合规体系。</span></div>
           <div class="row" style="justify-content:flex-start;gap:14px"><strong>2025</strong><span class="muted">品牌升级，打造更高效、更绿色的供应链。</span></div>
         </div>
       </div>
@@ -197,21 +141,18 @@
     <div class="container" style="display:grid;gap:20px;grid-template-columns:1fr 1fr">
       <div>
         <h2 style="margin:0 0 8px 0">询盘与报价</h2>
-        <p class="muted">告诉我们您的具体需求：产品名称/CAS、规格纯度、年度用量、目的地与交期，我们会迅速回复。</p>
+        <p class="muted">请提供：产品/CAS、规格纯度、年用量、目的地与交期，我们会迅速回复。</p>
         <div style="margin-top:12px">
           <div class="row" style="justify-content:flex-start;gap:10px"><span class="tag">快速响应</span><span class="muted" style="font-size:14px">工作日 24 小时内反馈</span></div>
           <div class="row" style="justify-content:flex-start;gap:10px"><span class="tag">样品支持</span><span class="muted" style="font-size:14px">典型产品可提供样品</span></div>
-          <div class="row" style="justify-content:flex-start;gap:10px"><span class="tag">合规运输</span><span class="muted" style="font-size:14px">危险品/普通货物均可安排</span></div>
+          <div class="row" style="justify-content:flex-start;gap:10px"><span class="tag">合规运输</span><span class="muted" style="font-size:14px">危险品/普货均可安排</span></div>
         </div>
       </div>
       <div class="card" style="padding:16px">
         <div class="grid grid-2" style="gap:12px">
-          <input placeholder="公司名称*">
-          <input placeholder="联系人*">
-          <input placeholder="邮箱*">
-          <input placeholder="电话/WhatsApp">
+          <input placeholder="公司名称*"><input placeholder="联系人*"><input placeholder="邮箱*"><input placeholder="电话/WhatsApp">
         </div>
-        <input style="margin-top:12px" placeholder="目标产品（例如：多聚甲醛 98%，CAS 30525-89-4）">
+        <input style="margin-top:12px" placeholder="目标产品（如：MCAA 98%，CAS 79-11-8）">
         <textarea style="margin-top:12px" rows="5" placeholder="规格、年用量、包装、交付地、交期等…"></textarea>
         <div class="row" style="margin-top:12px">
           <div class="muted" style="font-size:12px">提交即同意隐私声明与合规条款</div>
@@ -221,24 +162,20 @@
     </div>
   </section>
 
-  <section id="contact" class="section">
-    <div class="container" style="display:grid;gap:20px;grid-template-columns:1fr 1.2fr">
-      <div>
-        <h2 style="margin:0 0 8px 0">联系我们</h2>
-        <p class="muted">欢迎通过邮件或电话与我们联系，或预约视频会议进一步沟通您的需求。</p>
-        <div class="card" style="padding:16px;margin-top:12px">
-          <div class="grid grid-2">
-            <div><div class="muted" style="font-size:12px">销售与报价</div><div>sales@hengzechem.com</div></div>
-            <div><div class="muted" style="font-size:12px">服务热线</div><div>(+86) 0000-000000</div></div>
-            <div><div class="muted" style="font-size:12px">公司地址</div><div>江苏省苏州市高新区（示例地址，可替换）</div></div>
-          </div>
+  <section id="contact" class="section"><div class="container" style="display:grid;gap:20px;grid-template-columns:1fr 1.2fr">
+    <div>
+      <h2 style="margin:0 0 8px 0">联系我们</h2>
+      <p class="muted">欢迎通过邮件或电话与我们联系，或预约视频会议进一步沟通您的需求。</p>
+      <div class="card" style="padding:16px;margin-top:12px">
+        <div class="grid grid-2">
+          <div><div class="muted" style="font-size:12px">销售与报价</div><div>sales@hengzechem.com</div></div>
+          <div><div class="muted" style="font-size:12px">服务热线</div><div>(+86) 0000-000000</div></div>
+          <div><div class="muted" style="font-size:12px">公司地址</div><div>江苏省苏州市高新区（示例地址，可替换）</div></div>
         </div>
       </div>
-      <div class="card" style="overflow:hidden">
-        <div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center" class="muted">地图占位符（嵌入高德/百度/Google 地图）</div>
-      </div>
     </div>
-  </section>
+    <div class="card" style="overflow:hidden"><div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center" class="muted">地图占位符（可嵌入高德/百度/Google）</div></div>
+  </div></section>
 </main>
 
 <footer>
@@ -253,7 +190,7 @@
       </div>
       <div>
         <div style="font-weight:600">产品</div>
-        <div class="muted" style="margin-top:8px;font-size:14px">有机中间体、医药中间体、农化产品、高分子与添加剂、溶剂与专用化学品、无机化学品</div>
+        <div class="muted" style="margin-top:8px;font-size:14px">化工原料系列、多聚系列、药用系列、中间体系列、无机系列、食品系列</div>
       </div>
       <div>
         <div style="font-weight:600">公司</div>
@@ -272,77 +209,228 @@
 </footer>
 
 <script>
-  // 动态年份
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // 分类与产品数据
-  const CATEGORIES = [
-    { key: 'intermediates', label: '有机中间体' },
-    { key: 'pharma', label: '医药中间体' },
-    { key: 'agro', label: '农化产品' },
-    { key: 'polymers', label: '高分子与添加剂' },
-    { key: 'solvents', label: '溶剂与专用化学品' },
-    { key: 'inorganics', label: '无机化学品' },
+  const CATS = [
+    {{ key:'raw', label:'化工原料系列' }},
+    {{ key:'poly', label:'多聚系列' }},
+    {{ key:'medic', label:'药用系列' }},
+    {{ key:'inter', label:'中间体系列' }},
+    {{ key:'inorg', label:'无机系列' }},
+    {{ key:'food', label:'食品系列' }},
   ];
-
-  const ALL_PRODUCTS = [
-    { id:'p1', name:'多聚甲醛 (Paraformaldehyde)', cas:'30525-89-4', category:'polymers', grade:'工业级/医药级', spec:'96% / 98%', packaging:'25kg 袋/500kg 袋', tags:['稳定供应','低游离甲醛'] },
-    { id:'p2', name:'甲酸 (Formic Acid)', cas:'64-18-6', category:'solvents', grade:'工业级', spec:'85% / 90% / 94%', packaging:'25kg/IBC', tags:['制革','橡胶助剂'] },
-    { id:'p3', name:'对硝基氯苯 (PNCB)', cas:'100-00-5', category:'intermediates', grade:'工业级', spec:'99.0% min', packaging:'250kg 钢桶', tags:['染料','医药中间体'] },
-    { id:'p4', name:'邻苯二甲酸二辛酯 (DOP)', cas:'117-81-7', category:'polymers', grade:'工业级', spec:'99.5% min', packaging:'200kg 桶/ISO Tank', tags:['增塑剂','PVC'] },
-    { id:'p5', name:'磷酸三丁酯 (TBP)', cas:'126-73-8', category:'solvents', grade:'工业级', spec:'99% min', packaging:'200kg 桶', tags:['萃取剂','核工业'] },
-    { id:'p6', name:'一水柠檬酸 (Citric Acid Monohydrate)', cas:'5949-29-1', category:'inorganics', grade:'食品级', spec:'BP/USP/FCC', packaging:'25kg 袋', tags:['食品饮料','缓冲剂'] },
-    { id:'p7', name:'2-氯吡啶 (2-Chloropyridine)', cas:'109-09-1', category:'pharma', grade:'医药级', spec:'99% min', packaging:'200kg 桶', tags:['API 中间体'] },
-    { id:'p8', name:'草甘膦 (Glyphosate Tech)', cas:'1071-83-6', category:'agro', grade:'工业级', spec:'95% / 97%', packaging:'25kg 袋/吨袋', tags:['除草剂'] },
-  ];
-
-  // 渲染分类标签
-  const catTabs = document.getElementById('catTabs');
-  let active = 'intermediates';
-  function renderTabs(){
-    catTabs.innerHTML = '';
-    CATEGORIES.forEach(c=>{
-      const el = document.createElement('button');
-      el.className = 'tab' + (active===c.key?' active':'');
-      el.textContent = c.label;
-      el.onclick = ()=>{ active=c.key; renderProducts(); renderTabs(); };
-      catTabs.appendChild(el);
-    });
+  const ALL = [
+  {
+    "name": "冰醋酸 (Glacial Acetic Acid)",
+    "cas": "64-19-7",
+    "category": "raw",
+    "grade": "工业级",
+    "spec": "≥99.5%（常规）",
+    "pack": "25kg/200kg/IBC",
+    "tags": [
+      "溶剂",
+      "合成原料"
+    ]
+  },
+  {
+    "name": "醋酸酐 (Acetic Anhydride)",
+    "cas": "108-24-7",
+    "category": "raw",
+    "grade": "工业级",
+    "spec": "常规规格",
+    "pack": "200kg 桶",
+    "tags": [
+      "酯化剂",
+      "有机合成"
+    ]
+  },
+  {
+    "name": "甘油 (Glycerol)",
+    "cas": "56-81-5",
+    "category": "raw",
+    "grade": "工业级/药用级",
+    "spec": "≥98%（常规）",
+    "pack": "250kg 桶/IBC",
+    "tags": [
+      "溶剂",
+      "保湿剂"
+    ]
+  },
+  {
+    "name": "丙酮 (Acetone)",
+    "cas": "67-64-1",
+    "category": "raw",
+    "grade": "工业级/药用级",
+    "spec": "常规规格",
+    "pack": "160kg 桶/IBC",
+    "tags": [
+      "溶剂"
+    ]
+  },
+  {
+    "name": "多聚甲醛 (Paraformaldehyde)",
+    "cas": "30525-89-4",
+    "category": "poly",
+    "grade": "工业级/医药级",
+    "spec": "95–97% / 96% / 98%",
+    "pack": "25kg 袋/吨袋",
+    "tags": [
+      "树脂原料"
+    ]
+  },
+  {
+    "name": "氯乙酸树脂 (Chloroacetate Resin)",
+    "cas": "—",
+    "category": "poly",
+    "grade": "工业级",
+    "spec": "常规规格",
+    "pack": "按需",
+    "tags": [
+      "树脂",
+      "涂料油墨"
+    ]
+  },
+  {
+    "name": "VMCH 三元共聚树脂 (Terpolymer Vinyl Resin)",
+    "cas": "—",
+    "category": "poly",
+    "grade": "工业级",
+    "spec": "常规规格",
+    "pack": "25kg 袋",
+    "tags": [
+      "粘结性",
+      "成膜性"
+    ]
+  },
+  {
+    "name": "丙酮 (Acetone, Pharma)",
+    "cas": "67-64-1",
+    "category": "medic",
+    "grade": "药用级",
+    "spec": "常规规格",
+    "pack": "160kg 桶/IBC",
+    "tags": [
+      "药辅溶剂"
+    ]
+  },
+  {
+    "name": "硫脲 (Thiourea)",
+    "cas": "62-56-6",
+    "category": "medic",
+    "grade": "工业级/试剂级",
+    "spec": "≥99%（常规）",
+    "pack": "25kg 袋",
+    "tags": [
+      "中间体"
+    ]
+  },
+  {
+    "name": "氯乙酸 (Monochloroacetic Acid, MCAA)",
+    "cas": "79-11-8",
+    "category": "inter",
+    "grade": "工业级",
+    "spec": "98% / 97.5%",
+    "pack": "25kg 袋",
+    "tags": [
+      "中间体"
+    ]
+  },
+  {
+    "name": "甲基氯乙酸甲酯 (Methyl Chloroacetate)",
+    "cas": "79-35-6",
+    "category": "inter",
+    "grade": "工业级",
+    "spec": "≥99%",
+    "pack": "200kg 桶",
+    "tags": [
+      "中间体"
+    ]
+  },
+  {
+    "name": "氯乙酰氯 (Chloroacetyl Chloride)",
+    "cas": "79-04-9",
+    "category": "inter",
+    "grade": "工业级",
+    "spec": "≥99%",
+    "pack": "200kg 桶",
+    "tags": [
+      "酰氯",
+      "中间体"
+    ]
+  },
+  {
+    "name": "氢氧化钠 (Sodium Hydroxide)",
+    "cas": "1310-73-2",
+    "category": "inorg",
+    "grade": "工业级/食品级",
+    "spec": "片碱/粒碱 99%",
+    "pack": "25kg 袋/吨袋",
+    "tags": [
+      "碱"
+    ]
+  },
+  {
+    "name": "柠檬酸一水物 (Citric Acid Monohydrate)",
+    "cas": "5949-29-1",
+    "category": "food",
+    "grade": "食品级",
+    "spec": "BP/USP/FCC",
+    "pack": "25kg 袋",
+    "tags": [
+      "酸味剂",
+      "缓冲剂"
+    ]
+  },
+  {
+    "name": "苯甲酸钠 (Sodium Benzoate)",
+    "cas": "532-32-1",
+    "category": "food",
+    "grade": "食品级",
+    "spec": "常规",
+    "pack": "25kg 袋",
+    "tags": [
+      "防腐剂"
+    ]
+  },
+  {
+    "name": "羧甲基纤维素钠 (CMC)",
+    "cas": "9004-32-4",
+    "category": "food",
+    "grade": "食品级/工业级",
+    "spec": "常规粘度",
+    "pack": "25kg 袋",
+    "tags": [
+      "增稠剂"
+    ]
+  },
+  {
+    "name": "富马酸 (Fumaric Acid)",
+    "cas": "110-17-8",
+    "category": "food",
+    "grade": "食品级",
+    "spec": "≥99.5%",
+    "pack": "25kg 袋",
+    "tags": [
+      "酸度调节剂"
+    ]
   }
-
-  // 渲染产品网格
+];
+  const catTabs = document.getElementById('catTabs');
   const prodGrid = document.getElementById('prodGrid');
   const emptyState = document.getElementById('emptyState');
   const searchInput = document.getElementById('searchInput');
-
-  function renderProducts(){
-    const q = (searchInput.value||'').trim().toLowerCase();
-    const list = ALL_PRODUCTS.filter(p => p.category===active && (p.name.toLowerCase().includes(q) || p.cas.toLowerCase().includes(q)));
-    prodGrid.innerHTML = '';
-    if(list.length===0){ emptyState.style.display='block'; return; }
-    emptyState.style.display='none';
-    list.forEach(p=>{
-      const card = document.createElement('div');
-      card.className = 'card prod';
-      card.style.padding='14px';
-      card.innerHTML = `
-        <h4>${p.name}</h4>
-        <div class="muted" style="font-size:12px">CAS: ${p.cas}</div>
-        <div class="row"><span>规格</span><span class="muted">${p.spec}</span></div>
-        <div class="row"><span>包装</span><span class="muted">${p.packaging}</span></div>
-        <div style="margin:6px 0 10px 0">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-        <div class="row">
-          <a class="btn primary" href="#rfq" style="flex:1;text-align:center">询价</a>
-          <span style="width:8px"></span>
-          <a class="btn" href="#contact" style="flex:1;text-align:center">技术咨询</a>
-        </div>
-      `;
-      prodGrid.appendChild(card);
-    });
-  }
-
-  searchInput.addEventListener('input', renderProducts);
-  renderTabs(); renderProducts();
+  let active = 'raw';
+  function renderTabs(){ catTabs.innerHTML=''; CATS.forEach(c=>{ const b=document.createElement('button'); b.className='tab'+(active===c.key?' active':''); b.textContent=c.label; b.onclick=()=>{active=c.key; render(); renderTabs();}; catTabs.appendChild(b); }); }
+  function card(p){ return `
+    <div class="card prod" style="padding:14px">
+      <h4>${p.name}</h4>
+      <div class="muted" style="font-size:12px">CAS: ${p.cas}</div>
+      <div class="row"><span>规格</span><span class="muted">${p.spec}</span></div>
+      <div class="row"><span>包装</span><span class="muted">${p.pack}</span></div>
+      <div style="margin:6px 0 10px 0">${(p.tags||[]).map(t=>`<span class='tag'>${t}</span>`).join('')}</div>
+      <div class="row"><a class="btn primary" href="#rfq" style="flex:1;text-align:center">询价</a><span style="width:8px"></span><a class="btn" href="#contact" style="flex:1;text-align:center">技术咨询</a></div>
+    </div>`; }
+  function render(){ const q=(searchInput.value||'').trim().toLowerCase(); const list=ALL.filter(p=>p.category===active && (p.name.toLowerCase().includes(q)||p.cas.toLowerCase().includes(q))); prodGrid.innerHTML=''; if(!list.length){ emptyState.style.display='block'; return; } emptyState.style.display='none'; list.forEach(p=> prodGrid.insertAdjacentHTML('beforeend', card(p))); }
+  searchInput.addEventListener('input', render); renderTabs(); render();
 </script>
 </body>
 </html>
