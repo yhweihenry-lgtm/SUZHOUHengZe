@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -24,6 +25,15 @@
   input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff} textarea{resize:vertical}
   footer{border-top:1px solid var(--line);} .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px} @media (max-width:960px){.footer-grid{grid-template-columns:1fr}}
   .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-right:6px;margin-bottom:6px} .kpi{padding:16px;border-radius:16px;border:1px solid var(--line);background:#fff}
+
+  /* Modal styles */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:1000}
+  .modal{width:min(720px,92vw);background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(2,8,20,.18)}
+  .modal header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .modal .body{padding:16px 18px}
+  .modal .footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+  .close-btn{border:none;background:transparent;font-size:18px;cursor:pointer}
+  .prod-thumb{width:100%;height:140px;background:#f3f4f6;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px}
 </style>
 </head>
 <body>
@@ -82,7 +92,7 @@
   <section id="products" class="section" style="background:#f6f7fb">
     <div class="container">
       <div style="display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <div><h2 style="margin:0 0 8px 0">产品目录</h2><p class="muted" style="margin:0">分类对齐恒泰官网：化工原料系列、多聚系列、药用系列、中间体系列、无机系列、食品系列。</p></div>
+        <div><h2 style="margin:0 0 8px 0">产品目录</h2><p class="muted" style="margin:0">分类：化工原料、多聚、药用、中间体、无机、食品。</p></div>
         <div style="display:flex;gap:8px;align-items:center">
           <input id="searchInput" placeholder="搜索产品名称或 CAS"><button class="btn">筛选</button>
         </div>
@@ -208,16 +218,44 @@
   </div>
 </footer>
 
+<!-- Modal -->
+<div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal">
+    <header>
+      <strong id="m-title">产品详情</strong>
+      <button class="close-btn" id="m-close" aria-label="关闭">✕</button>
+    </header>
+    <div class="body">
+      <div class="prod-thumb" id="m-thumb">产品图片占位</div>
+      <div style="display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px">
+        <div><div class="muted" style="font-size:12px">产品名称</div><div id="m-name">—</div></div>
+        <div><div class="muted" style="font-size:12px">CAS</div><div id="m-cas">—</div></div>
+        <div><div class="muted" style="font-size:12px">等级</div><div id="m-grade">—</div></div>
+        <div><div class="muted" style="font-size:12px">规格</div><div id="m-spec">—</div></div>
+        <div><div class="muted" style="font-size:12px">包装</div><div id="m-pack">—</div></div>
+        <div><div class="muted" style="font-size:12px">标签</div><div id="m-tags">—</div></div>
+      </div>
+      <div style="margin-top:12px"><div class="muted" style="font-size:12px">简介</div><div id="m-desc" style="line-height:1.6">—</div></div>
+    </div>
+    <div class="footer">
+      <a class="btn" href="#contact">技术咨询</a>
+      <a class="btn primary" href="#rfq">获取报价</a>
+    </div>
+  </div>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
   const CATS = [
-    {{ key:'raw', label:'化工原料系列' }},
-    {{ key:'poly', label:'多聚系列' }},
-    {{ key:'medic', label:'药用系列' }},
-    {{ key:'inter', label:'中间体系列' }},
-    {{ key:'inorg', label:'无机系列' }},
-    {{ key:'food', label:'食品系列' }},
+    { key:'raw', label:'化工原料系列' },
+    { key:'poly', label:'多聚系列' },
+    { key:'medic', label:'药用系列' },
+    { key:'inter', label:'中间体系列' },
+    { key:'inorg', label:'无机系列' },
+    { key:'food', label:'食品系列' },
   ];
+
   const ALL = [
   {
     "name": "冰醋酸 (Glacial Acetic Acid)",
@@ -229,7 +267,8 @@
     "tags": [
       "溶剂",
       "合成原料"
-    ]
+    ],
+    "desc": "透明无色液体，常用于溶剂、醋酸酯合成等，有大宗现货与稳定供应链。"
   },
   {
     "name": "醋酸酐 (Acetic Anhydride)",
@@ -241,7 +280,8 @@
     "tags": [
       "酯化剂",
       "有机合成"
-    ]
+    ],
+    "desc": "重要的酯化剂与乙酰化试剂，适用于多种有机合成场景。"
   },
   {
     "name": "甘油 (Glycerol)",
@@ -253,7 +293,8 @@
     "tags": [
       "溶剂",
       "保湿剂"
-    ]
+    ],
+    "desc": "无色黏稠液体，常用于食品、化妆品、医药及树脂等行业。"
   },
   {
     "name": "丙酮 (Acetone)",
@@ -264,7 +305,8 @@
     "pack": "160kg 桶/IBC",
     "tags": [
       "溶剂"
-    ]
+    ],
+    "desc": "常用溶剂，挥发性强、溶解性好，适配多行业清洗与配方。"
   },
   {
     "name": "多聚甲醛 (Paraformaldehyde)",
@@ -275,7 +317,8 @@
     "pack": "25kg 袋/吨袋",
     "tags": [
       "树脂原料"
-    ]
+    ],
+    "desc": "白色粉末，甲醛的稳定聚合物，常用于树脂、农化与中间体合成。"
   },
   {
     "name": "氯乙酸树脂 (Chloroacetate Resin)",
@@ -287,7 +330,8 @@
     "tags": [
       "树脂",
       "涂料油墨"
-    ]
+    ],
+    "desc": "用于涂料与油墨配方的功能性树脂，提升附着力与耐性。"
   },
   {
     "name": "VMCH 三元共聚树脂 (Terpolymer Vinyl Resin)",
@@ -299,7 +343,8 @@
     "tags": [
       "粘结性",
       "成膜性"
-    ]
+    ],
+    "desc": "乙烯-醋酸乙烯-马来酸酐三元共聚物，具良好粘结与成膜性能。"
   },
   {
     "name": "丙酮 (Acetone, Pharma)",
@@ -310,7 +355,8 @@
     "pack": "160kg 桶/IBC",
     "tags": [
       "药辅溶剂"
-    ]
+    ],
+    "desc": "药用级溶剂，符合相关药典指标（具体以批次 COA 为准）。"
   },
   {
     "name": "硫脲 (Thiourea)",
@@ -321,7 +367,8 @@
     "pack": "25kg 袋",
     "tags": [
       "中间体"
-    ]
+    ],
+    "desc": "白色晶体，用于药物中间体、电镀及感光材料等。"
   },
   {
     "name": "氯乙酸 (Monochloroacetic Acid, MCAA)",
@@ -332,7 +379,8 @@
     "pack": "25kg 袋",
     "tags": [
       "中间体"
-    ]
+    ],
+    "desc": "重要的有机中间体，用于羧甲基化等反应。"
   },
   {
     "name": "甲基氯乙酸甲酯 (Methyl Chloroacetate)",
@@ -343,7 +391,8 @@
     "pack": "200kg 桶",
     "tags": [
       "中间体"
-    ]
+    ],
+    "desc": "透明液体，用于医药与农化合成。"
   },
   {
     "name": "氯乙酰氯 (Chloroacetyl Chloride)",
@@ -355,7 +404,8 @@
     "tags": [
       "酰氯",
       "中间体"
-    ]
+    ],
+    "desc": "活性酰氯，常用于酰化反应与中间体合成。"
   },
   {
     "name": "氢氧化钠 (Sodium Hydroxide)",
@@ -366,7 +416,8 @@
     "pack": "25kg 袋/吨袋",
     "tags": [
       "碱"
-    ]
+    ],
+    "desc": "基本无机化学品，应用广泛，常供片碱/粒碱包装。"
   },
   {
     "name": "柠檬酸一水物 (Citric Acid Monohydrate)",
@@ -378,7 +429,8 @@
     "tags": [
       "酸味剂",
       "缓冲剂"
-    ]
+    ],
+    "desc": "食品级有机酸，广泛用于饮料、糖果与医药辅料。"
   },
   {
     "name": "苯甲酸钠 (Sodium Benzoate)",
@@ -389,7 +441,8 @@
     "pack": "25kg 袋",
     "tags": [
       "防腐剂"
-    ]
+    ],
+    "desc": "常用防腐剂，抑菌效果良好，广泛用于食品与日化。"
   },
   {
     "name": "羧甲基纤维素钠 (CMC)",
@@ -400,7 +453,8 @@
     "pack": "25kg 袋",
     "tags": [
       "增稠剂"
-    ]
+    ],
+    "desc": "水溶性高分子，作增稠、稳定与保水剂。"
   },
   {
     "name": "富马酸 (Fumaric Acid)",
@@ -411,26 +465,98 @@
     "pack": "25kg 袋",
     "tags": [
       "酸度调节剂"
-    ]
+    ],
+    "desc": "白色结晶粉末，酸度稳定，耐热性好。"
   }
 ];
+
   const catTabs = document.getElementById('catTabs');
   const prodGrid = document.getElementById('prodGrid');
   const emptyState = document.getElementById('emptyState');
   const searchInput = document.getElementById('searchInput');
+
   let active = 'raw';
-  function renderTabs(){ catTabs.innerHTML=''; CATS.forEach(c=>{ const b=document.createElement('button'); b.className='tab'+(active===c.key?' active':''); b.textContent=c.label; b.onclick=()=>{active=c.key; render(); renderTabs();}; catTabs.appendChild(b); }); }
-  function card(p){ return `
-    <div class="card prod" style="padding:14px">
-      <h4>${p.name}</h4>
-      <div class="muted" style="font-size:12px">CAS: ${p.cas}</div>
-      <div class="row"><span>规格</span><span class="muted">${p.spec}</span></div>
-      <div class="row"><span>包装</span><span class="muted">${p.pack}</span></div>
-      <div style="margin:6px 0 10px 0">${(p.tags||[]).map(t=>`<span class='tag'>${t}</span>`).join('')}</div>
-      <div class="row"><a class="btn primary" href="#rfq" style="flex:1;text-align:center">询价</a><span style="width:8px"></span><a class="btn" href="#contact" style="flex:1;text-align:center">技术咨询</a></div>
-    </div>`; }
-  function render(){ const q=(searchInput.value||'').trim().toLowerCase(); const list=ALL.filter(p=>p.category===active && (p.name.toLowerCase().includes(q)||p.cas.toLowerCase().includes(q))); prodGrid.innerHTML=''; if(!list.length){ emptyState.style.display='block'; return; } emptyState.style.display='none'; list.forEach(p=> prodGrid.insertAdjacentHTML('beforeend', card(p))); }
-  searchInput.addEventListener('input', render); renderTabs(); render();
+
+  function renderTabs(){
+    catTabs.innerHTML = '';
+    CATS.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'tab' + (active===c.key?' active':'');
+      b.textContent = c.label;
+      b.onclick = () => { active = c.key; render(); renderTabs(); };
+      catTabs.appendChild(b);
+    });
+  }
+
+  function card(p, i){
+    return `
+      <div class="card prod" style="padding:14px">
+        <div class="prod-thumb">图片占位</div>
+        <h4>${p.name}</h4>
+        <div class="muted" style="font-size:12px">CAS: ${p.cas}</div>
+        <div class="row"><span>规格</span><span class="muted">${p.spec}</span></div>
+        <div class="row"><span>包装</span><span class="muted">${p.pack}</span></div>
+        <div style="margin:6px 0 10px 0">${(p.tags||[]).map(t=>`<span class='tag'>${t}</span>`).join('')}</div>
+        <div class="row">
+          <a class="btn" data-detail="${i}" href="javascript:void(0)">查看详情</a>
+          <span style="width:8px"></span>
+          <a class="btn primary" href="#rfq" style="text-align:center">询价</a>
+        </div>
+      </div>`;
+  }
+
+  function render(){
+    const q = (searchInput.value||'').trim().toLowerCase();
+    const list = ALL.filter(p => p.category===active && (p.name.toLowerCase().includes(q) || p.cas.toLowerCase().includes(q)));
+    prodGrid.innerHTML = '';
+    if(!list.length){ emptyState.style.display='block'; return; }
+    emptyState.style.display='none';
+    list.forEach((p, i) => { prodGrid.insertAdjacentHTML('beforeend', card(p, i)); });
+    // bind detail buttons
+    prodGrid.querySelectorAll('[data-detail]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-detail'), 10);
+        openDetail(list[idx]);
+      });
+    });
+  }
+
+  // Modal logic
+  const modal = document.getElementById('modal');
+  const mClose = document.getElementById('m-close');
+  const mTitle = document.getElementById('m-title');
+  const mName = document.getElementById('m-name');
+  const mCas = document.getElementById('m-cas');
+  const mGrade = document.getElementById('m-grade');
+  const mSpec = document.getElementById('m-spec');
+  const mPack = document.getElementById('m-pack');
+  const mTags = document.getElementById('m-tags');
+  const mDesc = document.getElementById('m-desc');
+
+  function openDetail(p){
+    mTitle.textContent = p.name;
+    mName.textContent = p.name;
+    mCas.textContent = p.cas || '—';
+    mGrade.textContent = p.grade || '—';
+    mSpec.textContent = p.spec || '—';
+    mPack.textContent = p.pack || '—';
+    mTags.innerHTML = (p.tags||[]).map(t=>`<span class='tag'>${t}</span>`).join('') || '—';
+    mDesc.textContent = p.desc || '—';
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+  }
+
+  function closeModal(){
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+  }
+
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+  searchInput.addEventListener('input', render);
+  renderTabs(); render();
 </script>
 </body>
 </html>
